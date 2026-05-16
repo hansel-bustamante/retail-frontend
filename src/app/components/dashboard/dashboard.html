@@ -1,0 +1,52 @@
+<div class="container-fluid px-4 py-4">
+  <div class="row g-4">
+    
+    <div class="col-xl-6">
+      <div class="card h-100">
+        <div class="card-body p-4">
+          <h5 class="card-title mb-4 fw-bold text-secondary text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">
+            Análisis de Stock
+          </h5>
+          <div style="position: relative; height:300px;">
+            <canvas #stockChart></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-xl-6">
+      <div class="card h-100">
+        <div class="card-body p-4">
+          <h5 class="card-title mb-4 fw-bold text-secondary text-uppercase" style="font-size: 0.85rem; letter-spacing: 1px;">
+            Detalle de Inventario (Backend)
+          </h5>
+          <div class="table-responsive">
+            <table class="table table-borderless align-middle">
+              <thead class="text-muted border-bottom" style="font-size: 0.9rem;">
+                <tr>
+                  <th class="pb-3">PRODUCTO</th>
+                  <th class="pb-3 text-center">STOCK</th>
+                  <th class="pb-3 text-end">PRECIO</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (p of products(); track p.id) {
+                <tr class="border-bottom-0">
+                  <td class="py-3 fw-semibold text-dark">{{ p.nombre }}</td>
+                  <td class="py-3 text-center">
+                    <span class="badge rounded-pill bg-light text-primary px-3 py-2 border">
+                      {{ p.stock }} uni
+                    </span>
+                  </td>
+                  <td class="py-3 text-end fw-bold text-success">${{ p.precio }}</td>
+                </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
